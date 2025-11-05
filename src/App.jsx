@@ -10,11 +10,8 @@ export default function App() {
   const [error, setError] = useState(null);
   const [currentStep, setCurrentStep] = useState('search'); // 'search', 'questions', 'recipe'
 
-  // --- API Configuration ---
-  // Per instructions, leave as-is for this model
-  const apiKey = import.meta.env.VITE_API_KEY;
   const genAiModel = "gemini-2.5-flash-preview-09-2025";
-  const apiUrl = `https://generativanguage.googleapis.com/v1beta/models/${genAiModel}:generateContent?key=${apiKey}`;
+  const apiUrl = `/api/gemini`; // This is your new secure proxy endpoint
 
   // --- Schemas for AI Responses ---
   const questionsSchema = {
