@@ -1,0 +1,445 @@
+@import url('https://fonts.googleapis.com/css2?family=Almendra+SC&display=swap');
+
+body, html, #root {
+  font-family: 'Almendra SC', serif;
+  background-color: #FFDDF4;
+  color: #000000;
+  min-height: 100vh;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+/* --- Utility & Global --- */
+.app-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.loading-message, .error-message {
+  text-align: center;
+  font-size: 1.25rem;
+  margin-top: 2rem;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.error-message {
+  color: #D8000C;
+  background: #FFD2D2;
+}
+
+.loading-message {
+  color: #000;
+}
+
+/* --- Search & Questions --- */
+.search-container, .questions-container {
+  max-width: 600px;
+  margin: 4rem auto;
+  padding: 2.5rem;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.search-container h1, .questions-container h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+.questions-container h2 {
+   font-size: 2rem;
+}
+
+.search-input {
+  font-family: 'Arial', sans-serif; /* Use a sans-serif for input */
+  width: 100%;
+  padding: 1rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-bottom: 1rem;
+  box-sizing: border-box;
+}
+
+.search-btn, .recipe-btn, .cook-more-btn {
+  font-family: 'Almendra SC', serif;
+  background-color: #FF8C42;
+  color: #000000;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 1.25rem;
+  cursor: pointer;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: transform 0.2s, background-color 0.3s;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.search-btn:hover, .recipe-btn:hover, .cook-more-btn:hover {
+  transform: translateY(-2px);
+}
+
+.search-btn:disabled, .recipe-btn:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.question-block {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.question-block p {
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+  color: #333;
+}
+
+.question-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.question-options label {
+  font-family: 'Arial', sans-serif; /* Sans-serif for options */
+  display: block;
+  background: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  cursor: pointer;
+  border: 1px solid #ddd;
+  transition: all 0.2s;
+}
+
+.question-options input[type='radio'] {
+  display: none;
+}
+
+.question-options input[type='radio']:checked + span {
+  background: #FF8C42;
+  color: #000;
+  border-color: #FF8C42;
+  padding: 0.5rem 1rem;
+}
+
+.question-options span {
+  display: block;
+  border-radius: 16px;
+  padding: 0.5rem 1rem;
+}
+
+/* --- Recipe Page --- */
+.recipe-container {
+  width: 100%;
+  margin: 1rem auto;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.1); /* Slight white tint */
+  border-radius: 16px;
+}
+
+.recipe-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.recipe-title {
+  font-size: 3.5rem;
+  line-height: 1.1;
+  margin: 0;
+  flex-basis: 70%;
+  flex-grow: 1;
+  text-align: left;
+  color: #000;
+}
+
+.cook-more-btn {
+  font-size: 1.25rem;
+  padding: 0.75rem 1.25rem;
+}
+
+.recipe-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+  text-align: left;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.meta-label {
+  font-size: 0.9rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #333;
+}
+
+.meta-value {
+  font-size: 1.25rem;
+  color: #F08080;
+  font-weight: bold;
+}
+
+.meta-item-accuracy {
+  display: flex;
+  flex-direction: column;
+}
+
+.accuracy-bar-container {
+  width: 100%;
+  background-color: #FFFFFF;
+  border-radius: 8px;
+  height: 15px;
+  overflow: hidden;
+  border: 1px solid #eee;
+}
+
+.accuracy-bar {
+  height: 100%;
+  background: linear-gradient(to right, #FF8C42, #FFD700);
+  border-radius: 8px 0 0 8px;
+}
+
+.meta-value.accuracy-percent {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  color: #F08080;
+}
+
+.recipe-image {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  border-radius: 12px;
+  margin: 2rem auto;
+  display: block;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.recipe-body {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 3rem;
+  text-align: left;
+}
+
+.recipe-body h3 {
+  font-size: 1.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #FF8C42;
+  display: inline-block;
+}
+
+.ingredients-list, .steps-list {
+  padding-left: 0;
+  list-style: none;
+  font-family: 'Arial', sans-serif; /* Sans-serif for readability */
+}
+
+.ingredients-list li, .steps-list li {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
+  color: #333;
+}
+
+.steps-list {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  
+}
+.steps-list li{
+  
+  padding: 1rem 1.5rem;
+  background-color:#FF8C42 ;
+  border-radius: 10px;
+  color: white;
+}
+
+.ingredients-list li {
+  list-style-type: none;
+  position: relative;
+  padding: 1rem 1.5rem;
+  background-color: white;
+  border-radius: 10px;
+}
+
+.ingredients-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #FF8C42;
+  font-size: 1.25rem;
+  line-height: 1rem;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  body, html, #root {
+    padding: 0.5rem;
+  }
+  
+  .app-container {
+     padding: 0.5rem;
+  }
+
+  .search-container, .questions-container {
+    padding: 1.5rem;
+    margin: 1rem auto;
+  }
+
+  .recipe-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .cook-more-btn {
+    align-self: flex-start;
+  }
+
+  .recipe-title {
+    font-size: 2.5rem;
+  }
+
+  .recipe-meta {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .recipe-body {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .recipe-image {
+    margin: 1rem auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .search-container h1, .questions-container h2 {
+    font-size: 2rem;
+  }
+  
+  .recipe-title {
+    font-size: 2.2rem;
+  }
+  
+  .question-options {
+    gap: 0.5rem;
+  }
+  
+  .question-options label {
+    font-size: 0.9rem;
+    padding: 0.4rem 0.8rem;
+  }
+  
+  .question-options span {
+    padding: 0.4rem 0.8rem;
+  }
+  
+  .question-options input[type='radio']:checked + span {
+    padding: 0.4rem 0.8rem;
+  }
+}
+/* HTML: <div class="loader"></div> */
+/*
+  1. This container covers the whole screen and centers the loader.
+*/
+.loader-container {
+  /* Position it fixed to cover the entire viewport */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  
+  /* Use flexbox to center the child (the loader) */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  /* Optional: Add a dim background behind the loader */
+  background-color: #FFDDF4;
+  -webkit-backdrop-filter: blur(2px);                                                                 
+  backdrop-filter: blur(2px); /* Optional: blur content behind it */
+  
+  /* Ensure it's on top of all other content */
+  z-index: 9999;
+}
+
+/* 2. Your loader CSS (now the *base* size).
+*/
+.loader {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 8px solid #d1914b;
+  box-sizing: border-box;
+  --c:no-repeat radial-gradient(farthest-side, #d64123 94%,#0000);
+  --b:no-repeat radial-gradient(farthest-side, #000 94%,#0000);
+  background:
+    var(--c) 11px 15px,
+    var(--b) 6px 15px,    
+    var(--c) 35px 23px,
+    var(--b) 29px 15px,    
+    var(--c) 11px 46px,
+    var(--b) 11px 34px,    
+    var(--c) 36px 0px,
+    var(--b) 50px 31px,
+    var(--c) 47px 43px,
+    var(--b) 31px 48px,    
+    #f6d353; 
+  background-size: 15px 15px,6px 6px;
+  animation: l4 3s infinite;
+  
+  /* Add a transition for smooth scaling */
+  transition: transform 0.3s ease;
+}
+
+/* Keyframes */
+@keyframes l4 {
+  0%    {-webkit-mask:conic-gradient(#0000 0    ,#000 0)}
+  16.67% {-webkit-mask:conic-gradient(#0000 60deg ,#000 0)}
+  33.33% {-webkit-mask:conic-gradient(#0000 120deg,#000 0)}
+  50%    {-webkit-mask:conic-gradient(#0000 180deg,#000 0)}
+  66.67% {-webkit-mask:conic-gradient(#0000 240deg,#000 0)}
+  83.33% {-webkit-mask:conic-gradient(#0000 300deg,#000 0)}
+  100%   {-webkit-mask:conic-gradient(#0000 360deg,#000 0)}
+}
+
+/* 3. --- Responsiveness --- 
+  Scale the loader down on smaller screens.
+*/
+
+/* For small tablets / large phones (e.g., < 768px) */
+@media (max-width: 768px) {
+  .loader {
+    transform: scale(0.75); /* 75% of original 80px size = 60px */
+  }
+}
+
+/* For most mobile phones (e.g., < 480px) */
+@media (max-width: 480px) {
+  .loader {
+    transform: scale(0.6); /* 60% of original 80px size = 48px */
+  }
+}
